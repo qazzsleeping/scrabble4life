@@ -6,3 +6,7 @@ Author:
 - Jang
 - Cikiyy
 - Patin
+
+Source :
+- W3School
+- Claude.ai
