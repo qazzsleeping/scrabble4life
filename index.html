@@ -143,6 +143,11 @@ footer a{color:var(--ivory)}
   .state{margin-top:16px;font-size:15px}
 }
 @media (prefers-reduced-motion:no-preference){.rk{transition:transform .12s}}
+#setup .box{max-width:400px}
+#setup label{display:block;text-align:left;font-size:14px;font-weight:600;margin:10px 0 4px}
+#setup input{width:100%;box-sizing:border-box;padding:11px 12px;font:inherit;font-size:16px;border:2px solid var(--navy);border-radius:10px;background:#fff;color:var(--navy)}
+#setup .cta{margin-top:18px}
+#count .num{font-size:96px;font-weight:700;line-height:1;color:var(--orange)}
 </style>
 </head>
 <body>
@@ -153,7 +158,7 @@ footer a{color:var(--ivory)}
   </header>
   <main id="table">
     <section class="clock" id="clock0" aria-label="Player 1 clock">
-      <h2>Player 1</h2>
+      <h2 class="pname">Player 1</h2>
       <div class="time" role="timer"></div>
       <div class="bar"><i></i></div>
       <div class="score"><span>Score</span> <b>0</b></div>
@@ -172,7 +177,7 @@ footer a{color:var(--ivory)}
       </div>
     </div>
     <section class="clock" id="clock1" aria-label="Player 2 clock">
-      <h2>Player 2</h2>
+      <h2 class="pname">Player 2</h2>
       <div class="time" role="timer"></div>
       <div class="bar"><i></i></div>
       <div class="score"><span>Score</span> <b>0</b></div>
@@ -181,11 +186,6 @@ footer a{color:var(--ivory)}
   </main>
   <div id="info">
     <div>Tiles in bag <b id="bag"></b></div>
-    <label>Words <select id="dict">
-      <option value="both">English + coding</option>
-      <option value="code">Coding only</option>
-      <option value="any">Any word</option>
-    </select></label>
     <div class="legend">
       <span style="background:#A3B6E4;color:#172749">2L letter x2</span>
       <span style="background:#30497D;color:#fff;outline:1px solid #DCE3F5">3L letter x3</span>
@@ -201,9 +201,9 @@ footer a{color:var(--ivory)}
         <h3>Author:</h3>
         <ul>
           <li>Cakir (Vibe Coder)</li>
+          <li>Patin (Designer 1)</li>
+          <li>Cikiyy (Designer 2)</li>
           <li>Jang (Publisher)</li>
-          <li>Cikiyy (Designer 1)</li>
-          <li>Patin (Designer 2)</li>
         </ul>
       </div>
       <div>
@@ -216,6 +216,17 @@ footer a{color:var(--ivory)}
     </div>
   </footer>
 </div>
+
+<div class="ov show" id="setup" role="dialog" aria-modal="true" aria-labelledby="setupTitle"><form class="box" id="setupForm">
+  <h2 id="setupTitle">Who is playing?</h2><p>Enter both player names before the game starts.</p>
+  <label for="n0">Player 1</label><input id="n0" maxlength="14" autocomplete="off" placeholder="Player 1">
+  <label for="n1">Player 2</label><input id="n1" maxlength="14" autocomplete="off" placeholder="Player 2">
+  <button class="cta" type="submit">Start game</button>
+</form></div>
+
+<div class="ov" id="count" role="dialog" aria-modal="true" aria-label="Get ready"><div class="box">
+  <h2>Get ready</h2><div class="num" id="countNum" aria-live="assertive">3</div><p>The game resumes in a moment.</p>
+</div></div>
 
 <div class="ov" id="paused" role="dialog" aria-modal="true" aria-labelledby="pausedTitle"><div class="box">
   <h2 id="pausedTitle">Game paused</h2><p>Both clocks are stopped.</p>
@@ -255,16 +266,6 @@ const LABEL={TW:'3W',DW:'2W',TL:'3L',DL:'2L'};
 
 const $=id=>document.getElementById(id);
 
-/* coding dictionary: programming terms plus common short words */
-const WORDS=`
-IF DO OR IO ID OS UI DB PC IP AI GO AS AT BE BY IN IS IT NO OF ON SO TO UP US WE HI OK AN AM AX EX OX MY ME HE
-AND NOT XOR NOR INT STR BIT BUG MAP SET GET PUT POP ADD SUM MAX MIN ARG VAR LET DEF NEW NIL ANY ALL API APP ARR BIN CPU CSS CLI DEV DIV DNS END ENV EXE FOR GIT GUI HEX JAR KEY LOG LIB MAC MOD NAN NET NPM OBJ OUT PIP PNG RAM REF REG RUN SDK SQL SSH TAB TAG TCP TMP TOP TRY TXT URL USB UTF XML ZIP RAW ROW COL CAT DIR EOF FIX HAS LEN LOC MEM NUM OPT PAD PTR REV SEC SRC STD SYS AWK SED GREP BUN
-THE CAN CAR COD DAY DOG EAR EAT EGG FAR FUN GAS HAT HOT ICE JOY KID LAW LEG MAN MEN NOW OLD ONE OWN PAN PEN PET RED SAD SEA SIT SUN TEA TEN TIP TOY TWO USE VAN WAR WAY WIN YES YET ZOO ART AIR ARE BAD BAG BAT BED BIG BOX BOY BUS BUT BUY CUP CUT DID EYE FAN FEW FIT FLY GOT HER HIM HIS HOW ITS JOB LAY LOT MET NUT OFF OIL OUR PAY SAY SEE SHE SIX TOO WHO WHY YOU
-CODE LOOP FUNC CLASS ARRAY STRING FLOAT CHAR BOOL BYTE TRUE FALSE NULL VOID STACK QUEUE HEAP TREE GRAPH NODE EDGE HASH TABLE INDEX SORT SEARCH PARSE TOKEN LEXER SCOPE CLOSURE ASYNC AWAIT PROMISE YIELD THROW CATCH FINALLY BREAK CONTINUE RETURN IMPORT EXPORT MODULE PACKAGE LIBRARY FRAMEWORK COMPILE COMPILER DEBUG DEBUGGER BUILD DEPLOY COMMIT BRANCH MERGE REBASE CLONE FORK PULL PUSH FETCH STASH PATCH ISSUE REVIEW LINT FORMAT REFACTOR SYNTAX SEMANTIC LOGIC BINARY DECIMAL OCTAL HEXADECIMAL BITWISE SHIFT MASK FLAG ENUM STRUCT UNION TYPE GENERIC TEMPLATE OBJECT METHOD FIELD MEMBER PUBLIC PRIVATE STATIC CONST FINAL ABSTRACT INTERFACE INHERIT EXTENDS SUPER THIS SELF PYTHON JAVA JAVASCRIPT RUST SWIFT KOTLIN RUBY PERL SCALA HASKELL LISP SCHEME JULIA REACT VUE ANGULAR DENO LINUX UNIX SHELL BASH ZSH TERMINAL CONSOLE PRINT INPUT OUTPUT STREAM BUFFER CACHE MEMORY POINTER REFERENCE ADDRESS ALLOC FREE LEAK THREAD PROCESS MUTEX LOCK DEADLOCK RACE EVENT SIGNAL HANDLER CALLBACK HOOK STATE PROPS RENDER ROUTE ROUTER SERVER CLIENT SOCKET PORT PROTOCOL REQUEST RESPONSE STATUS HEADER BODY COOKIE SESSION AUTH LOGIN LOGOUT USER ADMIN ROOT SUDO CHMOD QUERY SELECT INSERT UPDATE DELETE JOIN WHERE GROUP ORDER LIMIT SCHEMA DATABASE RECORD COLUMN CURSOR TRIGGER VIEW ALGORITHM RECURSION ITERATE ITERATOR LAMBDA MAPPING FILTER REDUCE FOLD SLICE SPLICE APPEND PREPEND CONCAT SPLIT TRIM REPLACE REGEX MATCH PATTERN CRON DAEMON KERNEL DRIVER BOOT BIOS CHIP CORE CLOCK CYCLE PIPE PIPELINE TEST MOCK STUB ASSERT EXPECT SPEC UNIT COVERAGE BENCH PROFILE TRACE LOGGER ERROR WARN INFO FATAL PANIC CRASH FREEZE HANG TIMEOUT RETRY BACKOFF QUOTA SCALE CLOUD DOCKER IMAGE CONTAINER POD CLUSTER YARN MAKE CMAKE GRADLE MAVEN LATEST VERSION SEMVER MAJOR MINOR ALPHA BETA STABLE RELEASE PROD STAGING MAIN MASTER HEAD ORIGIN REMOTE LOCAL UPSTREAM DIFF BLAME BISECT CHERRY SQUASH AMEND REVERT RESET CHECKOUT SWITCH RESTORE ECHO BYTES BITS CHARS INTS FLOATS STRINGS FUNCTION VARIABLE VARIABLES CONSTANT PROGRAM PROGRAMMER SCRIPT SOURCE STORE FETCHED PARSER PARSED WRAP UNWRAP OPTION RESULT SOME NONE ENTRY EXIT START STOP PAUSE RESUME TIMER DELAY SLEEP WAKE SPAWN FORKED SYNC LOAD SAVE OPEN CLOSE READ WRITE FILE FOLDER PATH ROUTE LINK ANCHOR STYLE COLOR FONT GRID FLEX BLOCK INLINE MARGIN BORDER WIDTH HEIGHT LAYER MODAL TOAST BUTTON INPUTS FORM LABEL CLICK TAP SWIPE SCROLL DRAG DROP HOVER FOCUS BLUR SUBMIT RESET
-THAT WITH HAVE THIS WILL YOUR FROM THEY KNOW WANT BEEN GOOD MUCH SOME TIME VERY WHEN COME HERE JUST LIKE LONG MANY OVER SUCH TAKE THAN THEM WELL WERE WORD WORK WORLD WRITE READ THINK THREE FIRST AFTER AGAIN BELOW COULD EVERY GREAT HOUSE LARGE LIGHT MIGHT NEVER OTHER PLACE PLANT POINT RIGHT SMALL SOUND SPELL STILL STUDY THEIR THERE THESE THING THOSE UNDER WATER WHERE WHICH WHILE WOULD YOUNG
-`.split(/\s+/).filter(Boolean);
-const DICT=new Set(WORDS);
-const inDict=w=>DICT.has(w)||(w.endsWith('S')&&DICT.has(w.slice(0,-1)))||(w.endsWith('ES')&&DICT.has(w.slice(0,-2)))||(w.endsWith('ED')&&(DICT.has(w.slice(0,-2))||DICT.has(w.slice(0,-1))))||(w.endsWith('ING')&&(DICT.has(w.slice(0,-3))||DICT.has(w.slice(0,-3)+'E')))||(w.endsWith('ER')&&DICT.has(w.slice(0,-2)));
 
 /* English dictionary, unpacked from the block above. Each entry is
    <letters shared with the previous word><remaining letters>. */
@@ -273,11 +274,9 @@ const ENGLISH=new Set();
  for(const m of $('english').textContent.matchAll(/([0-9a-e])([A-Z]+)/g)){
    prev=prev.slice(0,parseInt(m[1],16))+m[2];ENGLISH.add(prev);
  }}
-/* mode: 'both' = English + coding, 'code' = coding only, 'any' = no check */
-const isValid=(w,mode)=>mode==='any'||(mode==='code'?inDict(w)
-  :ENGLISH.has(w)||DICT.has(w)||(w.endsWith('S')&&DICT.has(w.slice(0,-1))));
+const isValid=w=>ENGLISH.has(w);
 
-let S, tid=0;
+let S=null, tid=0;
 const mk=(ch,blank)=>({id:++tid,ch,blank});
 const shuffle=a=>{for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
 
@@ -288,14 +287,66 @@ function newGame(){
   shuffle(bag);
   S={board:Array.from({length:N},()=>Array(N).fill(null)),racks:[[],[]],bag,scores:[0,0],turn:0,
      pending:new Map(),sel:null,passes:0,over:false,first:true,swap:false,swapSel:new Set(),
-     hidden:true,flash:null,dict:$('dict').value,names:['Player 1','Player 2'],
+     hidden:true,flash:null,names:S&&S.names?S.names:['Player 1','Player 2'],
      time:[TIME,TIME],started:false,paused:false,last:0};
   setPaused(false);
   draw(0);draw(1);
   $('over').classList.remove('show');
   render();
 }
-function draw(p){const r=S.racks[p];while(r.length<RACK&&S.bag.length)r.push(S.bag.pop())}
+/* player names: asked before every new game */
+function askNames(){
+  if(tick())return;
+  if(S)S.paused=true;$('app').inert=true;
+  $('n0').value=S?S.names[0]:'';$('n1').value=S?S.names[1]:'';
+  $('setup').classList.add('show');$('n0').focus();
+}
+$('setupForm').onsubmit=e=>{
+  e.preventDefault();
+  const names=[$('n0').value.trim()||'Player 1',$('n1').value.trim()||'Player 2'];
+  if(names[0].toLowerCase()===names[1].toLowerCase()&&names[0]===names[1])names[1]+=' (2)';
+  $('setup').classList.remove('show');
+  S=S||{};S.names=names;
+  newGame();
+};
+/* 3-second countdown after a pause */
+let cdTimer=0;
+function startCountdown(){
+  let n=3;const num=$('countNum');
+  num.textContent=n;$('count').classList.add('show');
+  clearInterval(cdTimer);
+  cdTimer=setInterval(()=>{
+    n--;
+    if(n>0){num.textContent=n;return}
+    clearInterval(cdTimer);
+    $('count').classList.remove('show');
+    S.last=Date.now();setPaused(false);
+  },1000);
+}
+/* Racks are dealt so a real English word can be made from them (blank = any letter). */
+const WORDS_BY_LEN=[];
+for(const w of ENGLISH){if(w.length>=3&&w.length<=RACK)(WORDS_BY_LEN[w.length]||(WORDS_BY_LEN[w.length]=[])).push(w)}
+function canMakeWord(rack,minLen){
+  const cnt={};let blanks=0;
+  for(const t of rack){if(t.blank)blanks++;else cnt[t.ch]=(cnt[t.ch]||0)+1}
+  for(let len=Math.min(rack.length,RACK);len>=minLen;len--){
+    for(const w of WORDS_BY_LEN[len]||[]){
+      const u={};let need=0;
+      for(const ch of w){u[ch]=(u[ch]||0)+1;if(u[ch]>(cnt[ch]||0)&&++need>blanks)break}
+      if(need<=blanks)return true;
+    }
+  }
+  return false;
+}
+function draw(p){
+  const r=S.racks[p],keep=r.length;
+  const fill=()=>{while(r.length<RACK&&S.bag.length)r.push(S.bag.pop())};
+  fill();
+  if(S.bag.length<RACK)return; // end of the game: take what is left
+  for(let i=0;i<40&&!canMakeWord(r,4);i++){ // put new tiles back and draw again
+    S.bag.push(...r.splice(keep));shuffle(S.bag);fill();
+  }
+}
 
 /* chess clock: each player has their own time; only the player on turn loses it */
 function tick(){ // charge the elapsed time; returns true if a flag has just fallen
@@ -314,7 +365,9 @@ function fmt(ms){
 }
 function drawClocks(){
   [0,1].forEach(p=>{
-    const el=$('clock'+p),on=S.turn===p&&!S.over,text=fmt(S.time[p]);
+    const el=$('clock'+p);el.querySelector('.pname').textContent=S.names[p];
+    el.setAttribute('aria-label',S.names[p]+' clock');
+    const _x=el,on=S.turn===p&&!S.over,text=fmt(S.time[p]);
     el.classList.toggle('on',on);
     el.classList.toggle('low',S.time[p]<60000);
     const t=el.querySelector('.time');
@@ -330,7 +383,7 @@ function drawClocks(){
 function setPaused(v){
   S.paused=v;
   $('paused').classList.toggle('show',v);
-  $('app').inert=v;
+  $('app').inert=v||$('setup').classList.contains('show');
 }
 function flagFall(){
   const loser=S.turn,winner=loser^1;
@@ -395,7 +448,7 @@ function analyze(){
   const bingo=P.length===RACK;
   if(bingo)total+=50;
   let dictErr=null;
-  const bad=words.filter(x=>!isValid(x.w,S.dict));
+  const bad=words.filter(x=>!isValid(x.w));
   if(bad.length)dictErr=bad.map(x=>x.w).join(', ')+(bad.length>1?' are':' is')+' not in the '+(S.dict==='code'?'coding ':'')+'dictionary.';
   return{words,total,bingo,dictErr,count:P.length};
 }
@@ -555,18 +608,17 @@ $('recall').onclick=()=>{recallAll();S.sel=null;setFlash(null);render()};
 $('shuffle').onclick=()=>{shuffle(S.racks[S.turn]);render()};
 $('swap').onclick=doSwap;
 $('pass').onclick=doPass;
-$('dict').onchange=e=>{S.dict=e.target.value;setFlash(null);render()};
 $('new').onclick=()=>{
   if(tick())return;
-  if(confirm('Start a new game?'))newGame();
+  if(confirm('Start a new game?'))askNames();
   else S.last=Date.now(); // time spent in this question is not counted
 };
 $('pause').onclick=()=>{if(tick()||!S.started||S.over)return;setPaused(true);$('resume').focus()};
-$('resume').onclick=()=>{S.last=Date.now();setPaused(false)};
+$('resume').onclick=()=>{$('paused').classList.remove('show');startCountdown()};
 setInterval(tick,100);
-$('again').onclick=newGame;
+$('again').onclick=()=>{$('over').classList.remove('show');askNames()};
 
-newGame();
+newGame();$('app').inert=true;$('n0').focus();
 </script>
 </body>
 </html>
